@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ワイヤーフレーム PDF生成ツール</title>
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FEFCF9 100%);
+            margin: 0;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .header h1 {
+            color: #4A90C7;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .generator-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .option-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .option-card:hover {
+            border-color: #4A90C7;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(74, 144, 199, 0.2);
+        }
+        
+        .option-card.active {
+            border-color: #E08B47;
+            background: #fff5f0;
+        }
+        
+        .option-card h3 {
+            color: #4A90C7;
+            margin-bottom: 1rem;
+        }
+        
+        .option-card p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .settings {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .setting-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .setting-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .setting-group select,
+        .setting-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .setting-group select:focus,
+        .setting-group input:focus {
+            outline: none;
+            border-color: #4A90C7;
+        }
+        
+        .generate-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #4A90C7 0%, #E08B47 100%);
+            color: white;
+            border: none;
+            padding: 1.2rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(74, 144, 199, 0.3);
+        }
+        
+        .generate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .preview-frame {
+            width: 100%;
+            height: 600px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+        
+        .status {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+        
+        .instructions ol {
+            color: #856404;
+            line-height: 1.8;
+        }
+        
+        .download-link {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .download-link:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 ワイヤーフレーム PDF生成ツール</h1>
+            <p>滋賀ドライブ旅のワイヤーフレームを高品質なPDFに変換します</p>
+        </div>
+        
+        <div class="generator-options">
+            <div class="option-card active" data-target="index-authentic.html">
+                <h3>📖 既存デザイン準拠版</h3>
+                <p>手描き風で温かみのある既存デザインとの完璧な統一感。琵琶湖の美しいイラスト付き。</p>
+            </div>
+            
+            <div class="option-card" data-target="index-premium.html">
+                <h3>✨ プレミアム版</h3>
+                <p>モダンで洗練されたデザイン。高級感あふれる医療・美容サービス向けレイアウト。</p>
+            </div>
+            
+            <div class="option-card" data-target="index.html">
+                <h3>🔧 ベーシック版</h3>
+                <p>シンプルで機能的な基本デザイン。プロトタイプ・検証用途に最適。</p>
+            </div>
+        </div>
+        
+        <div class="settings">
+            <h3 style="color: #4A90C7; margin-bottom: 1.5rem;">📋 PDF生成設定</h3>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div class="setting-group">
+                    <label>ページサイズ</label>
+                    <select id="pageSize">
+                        <option value="A4">A4 (210 × 297 mm)</option>
+                        <option value="A3">A3 (297 × 420 mm)</option>
+                        <option value="Letter">Letter (216 × 279 mm)</option>
+                        <option value="Legal">Legal (216 × 356 mm)</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group">
+                    <label>画質</label>
+                    <select id="quality">
+                        <option value="high">高画質 (300 DPI)</option>
+                        <option value="medium" selected>標準 (150 DPI)</option>
+                        <option value="low">軽量 (72 DPI)</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group">
+                    <label>ファイル名</label>
+                    <input type="text" id="fileName" value="shiga-drive-wireframe" placeholder="ファイル名を入力">
+                </div>
+            </div>
+        </div>
+        
+        <button class="generate-btn" id="generateBtn">
+            🚀 PDF生成・ダウンロード
+        </button>
+        
+        <div id="status" class="status" style="display: none;"></div>
+        
+        <iframe id="previewFrame" class="preview-frame" src="index-authentic.html"></iframe>
+        
+        <div class="instructions">
+            <h3>💡 手動でのPDF生成方法</h3>
+            <ol>
+                <li><strong>ブラウザで生成する場合：</strong><br>
+                    上のプレビューを右クリック → 「印刷」→ 「PDFとして保存」</li>
+                <li><strong>高品質版が必要な場合：</strong><br>
+                    プレビューを新しいタブで開き、Ctrl+P（Windows）/ Cmd+P（Mac）でPDF印刷</li>
+                <li><strong>全画面キャプチャの場合：</strong><br>
+                    開発者ツール（F12）→ デバイスモード → フルページスクリーンショット</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // PDF生成ツール JavaScript
+        // ========================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const optionCards = document.querySelectorAll('.option-card');
+            const previewFrame = document.getElementById('previewFrame');
+            const generateBtn = document.getElementById('generateBtn');
+            const status = document.getElementById('status');
+            
+            let currentTarget = 'index-authentic.html';
+            
+            // オプションカード選択
+            optionCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    optionCards.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    currentTarget = this.dataset.target;
+                    previewFrame.src = currentTarget;
+                    
+                    showStatus('プレビューを更新しました', 'info');
+                });
+            });
+            
+            // PDF生成ボタン
+            generateBtn.addEventListener('click', function() {
+                generatePDF();
+            });
+            
+            function generatePDF() {
+                showStatus('PDF生成中...', 'info');
+                generateBtn.disabled = true;
+                generateBtn.textContent = '生成中...';
+                
+                // ブラウザの印刷機能を使用
+                const printWindow = window.open(currentTarget, '_blank');
+                
+                printWindow.addEventListener('load', function() {
+                    setTimeout(() => {
+                        try {
+                            printWindow.print();
+                            showStatus('PDF生成ダイアログが開きました。「PDFとして保存」を選択してください。', 'success');
+                        } catch (error) {
+                            showStatus('手動でPDF生成を行ってください。上記の手順を参照してください。', 'error');
+                        }
+                        
+                        generateBtn.disabled = false;
+                        generateBtn.textContent = '🚀 PDF生成・ダウンロード';
+                    }, 1000);
+                });
+            }
+            
+            function showStatus(message, type) {
+                status.textContent = message;
+                status.className = `status ${type}`;
+                status.style.display = 'block';
+                
+                if (type === 'info') {
+                    setTimeout(() => {
+                        status.style.display = 'none';
+                    }, 3000);
+                }
+            }
+            
+            // 初期状態の表示
+            showStatus('準備完了。お好みのバージョンを選択してPDF生成してください。', 'info');
+        });
+    </script>
+</body>
+</html>
