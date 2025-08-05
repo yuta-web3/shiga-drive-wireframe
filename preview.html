@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ワイヤーフレーム プレビュー</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans JP', sans-serif;
+            background: #f5f5f5;
+        }
+        .device-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .device-selector h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #333;
+        }
+        .device-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .device-btn {
+            padding: 8px 16px;
+            border: 2px solid #2E6FAB;
+            background: white;
+            color: #2E6FAB;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 700;
+        }
+        .device-btn.active {
+            background: #2E6FAB;
+            color: white;
+        }
+        .preview-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .device-frame {
+            background: white;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: width 0.5s ease;
+        }
+        .device-frame.desktop {
+            width: 100%;
+            max-width: 1440px;
+        }
+        .device-frame.tablet {
+            width: 768px;
+            max-width: 90%;
+        }
+        .device-frame.mobile {
+            width: 375px;
+            max-width: 90%;
+        }
+        iframe {
+            width: 100%;
+            height: 800px;
+            border: none;
+            display: block;
+        }
+        .info-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 300px;
+        }
+        .info-panel h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #2E6FAB;
+        }
+        .info-panel ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        .info-panel li {
+            margin-bottom: 5px;
+        }
+        @media (max-width: 768px) {
+            .device-selector,
+            .info-panel {
+                display: none;
+            }
+            .preview-container {
+                padding: 0;
+            }
+            .device-frame {
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="device-selector">
+        <h3>デバイスプレビュー</h3>
+        <div class="device-buttons">
+            <button class="device-btn active" data-device="desktop">Desktop</button>
+            <button class="device-btn" data-device="tablet">Tablet</button>
+            <button class="device-btn" data-device="mobile">Mobile</button>
+        </div>
+    </div>
+
+    <div class="preview-container">
+        <div class="device-frame desktop" id="deviceFrame">
+            <iframe src="index.html" id="previewIframe"></iframe>
+        </div>
+    </div>
+
+    <div class="info-panel">
+        <h3>実装済みセクション</h3>
+        <ul>
+            <li>セクション4: パッケージ作成フロー</li>
+            <li>セクション5: カテゴリ紹介カード</li>
+            <li>セクション6: モデルコース特集</li>
+            <li>セクション7: 口コミスライダー</li>
+            <li>セクション8: FAQ抜粋</li>
+            <li>セクション9: フッター前CTA</li>
+            <li>セクション10: フッター</li>
+        </ul>
+        <p style="margin-top: 15px; font-size: 12px; color: #999;">
+            ※ セクション0-3は既存デザインを参照
+        </p>
+    </div>
+
+    <script>
+        const deviceButtons = document.querySelectorAll('.device-btn');
+        const deviceFrame = document.getElementById('deviceFrame');
+        const previewIframe = document.getElementById('previewIframe');
+
+        deviceButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const device = this.dataset.device;
+                
+                // アクティブクラスの切り替え
+                deviceButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // フレームサイズの変更
+                deviceFrame.className = `device-frame ${device}`;
+                
+                // iframeをリロードして新しいサイズを適用
+                previewIframe.src = previewIframe.src;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>滋賀ドライブ旅 - Premium Wireframe</title>
+    <link rel="stylesheet" href="styles-premium.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- セクション4: パッケージ作成フロー -->
+    <section id="package-flow" class="package-flow fade-in">
+        <div class="container">
+            <h2>かんたん3ステップで理想の滋賀旅プラン</h2>
+            <div class="flow-container">
+                <div class="flow-step scale-in">
+                    <div class="step-circle">
+                        <div class="step-number">01</div>
+                    </div>
+                    <div class="step-content">
+                        <h3>選ぶ</h3>
+                        <p>琵琶湖周辺の魅力的なスポットから<br>お好みの場所を自由に選択</p>
+                    </div>
+                </div>
+                <div class="flow-step scale-in">
+                    <div class="step-circle">
+                        <div class="step-number">02</div>
+                    </div>
+                    <div class="step-content">
+                        <h3>組む</h3>
+                        <p>医療・美容・グルメ・観光を<br>最適なルートでプランニング</p>
+                    </div>
+                </div>
+                <div class="flow-step scale-in">
+                    <div class="step-circle">
+                        <div class="step-number">03</div>
+                    </div>
+                    <div class="step-content">
+                        <h3>送る</h3>
+                        <p>多言語対応スタッフが<br>詳細見積もりをご提案</p>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <a href="/services/package" class="btn-premium">
+                    <span>詳細を見る</span>
+                    <span>→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- セクション5: カテゴリ紹介カード×4 -->
+    <section id="category-cards" class="category-cards fade-in">
+        <div class="container">
+            <h2>あなたの目的に合わせたカテゴリー</h2>
+            <div class="cards-grid">
+                <div class="category-card medical floating-card">
+                    <div class="card-image">
+                        <img src="cdc-XLhDvfz0sUM-unsplash (1).jpg" alt="最先端の医療施設で受ける健康診断・医療サービス">
+                        <div class="card-overlay">
+                            <div class="overlay-icon">🏥</div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>医療・健康診断</h3>
+                        <p>世界最高水準の医療技術と設備で、包括的な健康チェックとケアをご提供</p>
+                        <a href="/map?category=medical" class="card-link">
+                            マップで見る <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="category-card beauty floating-card">
+                    <div class="card-image">
+                        <img src="karelys-ruiz-PqyzuzFiQfY-unsplash.jpg" alt="プロフェッショナルな美容ケア・エステティック治療">
+                        <div class="card-overlay">
+                            <div class="overlay-icon">✨</div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>美容・エステ</h3>
+                        <p>最新の美容技術と伝統的な和の癒しを融合した、極上のビューティーケア</p>
+                        <a href="/map?category=beauty" class="card-link">
+                            マップで見る <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="category-card gourmet floating-card">
+                    <div class="card-image">
+                        <img src="chinese-food-5233516_1920.jpg" alt="琵琶湖の恵みと地元食材を使った絶品グルメ">
+                        <div class="card-overlay">
+                            <div class="overlay-icon">🍽️</div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>グルメ・食文化</h3>
+                        <p>琵琶湖の新鮮な幸と滋賀の豊かな食材で織りなす、心に残る美食体験</p>
+                        <a href="/map?category=gourmet" class="card-link">
+                            マップで見る <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="category-card tourism floating-card">
+                    <div class="card-image">
+                        <img src="temple-5476742_1920.jpg" alt="歴史と伝統が息づく滋賀の文化的観光スポット">
+                        <div class="card-overlay">
+                            <div class="overlay-icon">🏯</div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>観光・文化体験</h3>
+                        <p>千年の歴史が紡ぐ寺社仏閣と、琵琶湖の絶景が織りなす日本の美</p>
+                        <a href="/map?category=tourism" class="card-link">
+                            マップで見る <span>→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- セクション6: モデルコース特集 -->
+    <section id="model-courses" class="model-courses fade-in">
+        <div class="container">
+            <h2>人気のプレミアムコース</h2>
+            <div class="carousel-container">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="temple-5476742_1920.jpg" alt="温泉とグルメを楽しむ日帰りコース">
+                            <div class="course-badge">人気No.1</div>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">温泉＆グルメ満喫コース</h3>
+                            <div class="course-meta">
+                                <div class="meta-item">
+                                    <span>⏱️</span>
+                                    <span>8時間</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span>💰</span>
+                                    <span>¥18,000〜</span>
+                                </div>
+                            </div>
+                            <div class="course-tags">
+                                <span class="tag">温泉</span>
+                                <span class="tag">グルメ</span>
+                                <span class="tag">リラックス</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="cdc-XLhDvfz0sUM-unsplash (1).jpg" alt="健康診断と観光を組み合わせた2日間コース">
+                            <div class="course-badge">おすすめ</div>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">プレミアム健康診断2日間</h3>
+                            <div class="course-meta">
+                                <div class="meta-item">
+                                    <span>⏱️</span>
+                                    <span>2日間</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span>💰</span>
+                                    <span>¥95,000〜</span>
+                                </div>
+                            </div>
+                            <div class="course-tags">
+                                <span class="tag">健康診断</span>
+                                <span class="tag">観光</span>
+                                <span class="tag">宿泊付き</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="karelys-ruiz-PqyzuzFiQfY-unsplash.jpg" alt="美容ケアとショッピングを楽しむコース">
+                            <div class="course-badge">女性人気</div>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">ビューティー＆ショッピング</h3>
+                            <div class="course-meta">
+                                <div class="meta-item">
+                                    <span>⏱️</span>
+                                    <span>6時間</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span>💰</span>
+                                    <span>¥32,000〜</span>
+                                </div>
+                            </div>
+                            <div class="course-tags">
+                                <span class="tag">美容</span>
+                                <span class="tag">ショッピング</span>
+                                <span class="tag">女子旅</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="carousel-controls">
+                <button class="carousel-btn" id="prevBtn">‹</button>
+                <div class="carousel-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <button class="carousel-btn" id="nextBtn">›</button>
+            </div>
+            
+            <button class="add-all-btn">この3コースを一括追加</button>
+        </div>
+    </section>
+
+    <!-- セクション7: 口コミスライダー -->
+    <section id="reviews" class="reviews fade-in">
+        <div class="container">
+            <h2>お客様からの声</h2>
+            <div class="review-header">
+                <div class="rating-display">
+                    <div class="rating-stars">★★★★★</div>
+                    <div class="rating-number">4.8</div>
+                </div>
+                <p>500件以上の高評価レビュー</p>
+            </div>
+            
+            <div class="reviews-container">
+                <div class="review-card">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">田</div>
+                        <div class="reviewer-details">
+                            <h4>田中 美咲様</h4>
+                            <div class="reviewer-location">
+                                <span>🇯🇵</span>
+                                <span>東京都</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        多言語対応のコンシェルジュサービスが素晴らしく、母との健康診断旅行も安心して楽しめました。琵琶湖の美しい景色と共に、心身ともにリフレッシュできました。
+                    </p>
+                </div>
+
+                <div class="review-card">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">王</div>
+                        <div class="reviewer-details">
+                            <h4>王 小明様</h4>
+                            <div class="reviewer-location">
+                                <span>🇨🇳</span>
+                                <span>上海</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        从预约到体验全程都非常顺利，中文服务让我感到很亲切。医疗设施的先进程度超出预期，滋贺的美食也令人难忘。绝对会再次来访！
+                    </p>
+                </div>
+
+                <div class="review-card">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">S</div>
+                        <div class="reviewer-details">
+                            <h4>Sarah Johnson</h4>
+                            <div class="reviewer-location">
+                                <span>🇺🇸</span>
+                                <span>California</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">
+                        The combination of advanced medical care and traditional Japanese hospitality exceeded all expectations. The English support made everything seamless, and the beauty treatments were world-class.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- セクション8: FAQ抜粋 -->
+    <section id="faq" class="faq fade-in">
+        <div class="container">
+            <h2>よくあるご質問</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>料金体系について詳しく教えてください</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            基本的なコンシェルジュサービスは無料でご利用いただけます。医療・美容・グルメ・観光の各サービス料金は事前に透明性の高い見積もりをご提示し、追加料金は一切発生いたしません。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>予約方法と事前準備について</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            ウェブサイトの3ステップフォーム、お電話、メールで簡単にご予約いただけます。多言語対応スタッフが丁寧にサポートし、必要な準備や書類についても事前にご案内いたします。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>決済方法と通貨について</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            日本円、米ドル、中国元、ユーロなど主要通貨での決済が可能です。クレジットカード、デビットカード、電子決済（Alipay、WeChat Pay等）にも対応しております。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-more">
+                <a href="/faq" class="faq-more-link">もっと詳しく見る →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- セクション9: フッター前CTA -->
+    <section id="footer-cta" class="footer-cta">
+        <div class="cta-background">
+            <img src="20250531-2_fv_pc.jpg" alt="美しい琵琶湖の夕景">
+        </div>
+        <div class="cta-overlay"></div>
+        <div class="cta-content">
+            <h2>30秒で始まる、特別な滋賀体験</h2>
+            <p>医療・美容・グルメ・観光のすべてを統合した、<br>あなただけのプレミアムプランを今すぐ作成</p>
+            <a href="/plan" class="btn-premium">
+                <span>無料でプラン作成を始める</span>
+                <span>✨</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- セクション10: フッター -->
+    <footer id="footer" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>滋賀ドライブ旅</h3>
+                    <p>〒520-0000<br>滋賀県大津市琵琶湖畔1-2-3</p>
+                    <p>TEL: 077-123-4567</p>
+                    <p>Email: info@shiga-drive.jp</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>サービス</h3>
+                    <a href="/medical">医療・健康診断</a>
+                    <a href="/beauty">美容・エステ</a>
+                    <a href="/gourmet">グルメ・食文化</a>
+                    <a href="/tourism">観光・文化体験</a>
+                    <a href="/concierge">多言語コンシェルジュ</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>企業情報</h3>
+                    <a href="/about">会社概要</a>
+                    <a href="/privacy">プライバシーポリシー</a>
+                    <a href="/terms">利用規約</a>
+                    <a href="/contact">お問い合わせ</a>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">📘</a>
+                        <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                        <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+                        <a href="#" class="social-link" aria-label="WeChat">💬</a>
+                        <a href="#" class="social-link" aria-label="LINE">💚</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Shiga Drive Travel. All rights reserved. | 滋賀の美しい自然と最高のおもてなしをお届けします</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script-premium.js"></script>
+</body>
+</html>

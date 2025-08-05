@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>滋賀ドライブ旅 - 既存デザイン準拠ワイヤーフレーム</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #F5F1E8 0%, #FEFCF9 100%);
+            min-height: 100vh;
+        }
+        
+        .preview-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #4A90C7;
+            font-family: 'Klee One', cursive;
+        }
+        
+        .status-badge {
+            background: linear-gradient(135deg, #4A90C7, #E08B47);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .device-selector {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+        
+        .device-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid #4A90C7;
+            background: white;
+            color: #4A90C7;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .device-btn.active {
+            background: #4A90C7;
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 12px rgba(74, 144, 199, 0.3);
+        }
+        
+        .device-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 12px rgba(74, 144, 199, 0.2);
+        }
+        
+        .preview-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem;
+            min-height: calc(100vh - 100px);
+        }
+        
+        .device-frame {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .device-frame::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            background: linear-gradient(45deg, #4A90C7, #E08B47, #4A90C7);
+            border-radius: 17px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .device-frame.desktop {
+            width: 100%;
+            max-width: 1440px;
+        }
+        
+        .device-frame.tablet {
+            width: 768px;
+            max-width: 95%;
+        }
+        
+        .device-frame.mobile {
+            width: 375px;
+            max-width: 95%;
+        }
+        
+        iframe {
+            width: 100%;
+            height: 800px;
+            border: none;
+            display: block;
+            border-radius: 15px;
+        }
+        
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #4A90C7;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .loading::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 2px solid #E08B47;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: radial-gradient(circle, rgba(74, 144, 199, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: gentleFloat 8s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 120px;
+            height: 120px;
+            top: 15%;
+            left: 8%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 80px;
+            height: 80px;
+            top: 70%;
+            right: 12%;
+            animation-delay: 3s;
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 160px;
+            height: 160px;
+            bottom: 15%;
+            left: 15%;
+            animation-delay: 6s;
+            background: radial-gradient(circle, rgba(224, 139, 71, 0.06) 0%, transparent 70%);
+        }
+        
+        @keyframes gentleFloat {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) rotate(0deg); 
+                opacity: 0.4;
+            }
+            33% { 
+                transform: translateY(-15px) translateX(10px) rotate(120deg); 
+                opacity: 0.6;
+            }
+            66% { 
+                transform: translateY(10px) translateX(-5px) rotate(240deg); 
+                opacity: 0.3;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .preview-header {
+                padding: 1rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .device-selector {
+                justify-content: center;
+            }
+            
+            .preview-container {
+                padding: 1rem;
+            }
+            
+            iframe {
+                height: 600px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+    
+    <header class="preview-header">
+        <div class="header-content">
+            <div class="logo">滋賀ドライブ旅</div>
+            <div class="status-badge">
+                <span>🎨</span>
+                <span>既存デザイン準拠</span>
+            </div>
+            <div class="device-selector">
+                <span style="color: #666; font-weight: 500; font-size: 0.9rem;">プレビュー:</span>
+                <button class="device-btn active" data-device="desktop">Desktop</button>
+                <button class="device-btn" data-device="tablet">Tablet</button>
+                <button class="device-btn" data-device="mobile">Mobile</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="preview-container">
+        <div class="device-frame desktop" id="deviceFrame">
+            <div class="loading" id="loading">読み込み中</div>
+            <iframe src="index-authentic.html" id="previewIframe" onload="hideLoading()"></iframe>
+        </div>
+    </div>
+
+    <script>
+        function hideLoading() {
+            const loading = document.getElementById('loading');
+            if (loading) {
+                loading.style.opacity = '0';
+                setTimeout(() => loading.style.display = 'none', 300);
+            }
+        }
+
+        const deviceButtons = document.querySelectorAll('.device-btn');
+        const deviceFrame = document.getElementById('deviceFrame');
+        const previewIframe = document.getElementById('previewIframe');
+
+        deviceButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const device = this.dataset.device;
+                
+                // Update active button with gentle animation
+                deviceButtons.forEach(b => {
+                    b.classList.remove('active');
+                    b.style.transform = 'translateY(0)';
+                });
+                this.classList.add('active');
+                this.style.transform = 'translateY(-2px)';
+                
+                // Update frame size with smooth transition
+                deviceFrame.style.transform = 'scale(0.95)';
+                deviceFrame.style.opacity = '0.7';
+                
+                setTimeout(() => {
+                    deviceFrame.className = `device-frame ${device}`;
+                    deviceFrame.style.transform = 'scale(1)';
+                    deviceFrame.style.opacity = '1';
+                    
+                    // Gentle reload
+                    const currentSrc = previewIframe.src;
+                    previewIframe.style.opacity = '0.3';
+                    
+                    setTimeout(() => {
+                        previewIframe.src = '';
+                        setTimeout(() => {
+                            previewIframe.src = currentSrc;
+                            previewIframe.style.opacity = '1';
+                        }, 100);
+                    }, 150);
+                }, 300);
+            });
+        });
+
+        // Gentle hover effects for buttons
+        deviceButtons.forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                if (!this.classList.contains('active')) {
+                    this.style.transform = 'translateY(-1px)';
+                    this.style.boxShadow = '0 3px 12px rgba(74, 144, 199, 0.15)';
+                }
+            });
+
+            btn.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('active')) {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                }
+            });
+        });
+
+        // Keyboard shortcuts (gentle)
+        document.addEventListener('keydown', function(e) {
+            if (e.altKey) {
+                switch(e.key) {
+                    case '1':
+                        e.preventDefault();
+                        document.querySelector('[data-device="desktop"]').click();
+                        break;
+                    case '2':
+                        e.preventDefault();
+                        document.querySelector('[data-device="tablet"]').click();
+                        break;
+                    case '3':
+                        e.preventDefault();
+                        document.querySelector('[data-device="mobile"]').click();
+                        break;
+                }
+            }
+        });
+
+        // Performance monitoring
+        if (typeof performance !== 'undefined') {
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    console.log('🌸 Authentic preview loaded successfully');
+                }, 0);
+            });
+        }
+    </script>
+</body>
+</html>

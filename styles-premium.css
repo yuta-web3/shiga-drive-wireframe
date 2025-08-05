@@ -1,0 +1,1068 @@
+/* ========================================
+   Premium Design System - 滋賀ドライブ旅
+   琵琶湖の美しさを表現した高品質ワイヤーフレーム
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* ========================================
+   リセット & 基本設定
+======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Noto Sans JP', 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #2c3e50;
+    background: linear-gradient(135deg, #f8f9ff 0%, #fff5f0 100%);
+    overflow-x: hidden;
+}
+
+/* ========================================
+   琵琶湖インスパイアード カラーシステム
+======================================== */
+:root {
+    /* 琵琶湖の色彩 */
+    --biwa-blue-deep: #1e3a8a;
+    --biwa-blue-main: #3b82f6;
+    --biwa-blue-light: #93c5fd;
+    --biwa-blue-soft: #dbeafe;
+    
+    /* 滋賀の自然色 */
+    --shiga-green: #059669;
+    --shiga-green-light: #34d399;
+    --mountain-gray: #6b7280;
+    --sky-blue: #0ea5e9;
+    
+    /* プレミアムアクセント */
+    --premium-gold: #f59e0b;
+    --premium-coral: #ff6b6b;
+    --premium-rose: #ec4899;
+    
+    /* ベースカラー */
+    --white: #ffffff;
+    --cream: #fefbf6;
+    --warm-gray: #f9fafb;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --text-light: #9ca3af;
+    
+    /* 医療・美容カラー */
+    --medical-blue: #0284c7;
+    --beauty-pink: #ec4899;
+    --gourmet-orange: #ea580c;
+    --tourism-green: #16a34a;
+    
+    /* シャドウ & エフェクト */
+    --shadow-soft: 0 4px 20px rgba(59, 130, 246, 0.08);
+    --shadow-medium: 0 8px 30px rgba(59, 130, 246, 0.12);
+    --shadow-strong: 0 20px 60px rgba(59, 130, 246, 0.15);
+    --shadow-floating: 0 25px 50px rgba(0, 0, 0, 0.25);
+    
+    /* グラデーション */
+    --gradient-biwa: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #0ea5e9 100%);
+    --gradient-sunset: linear-gradient(135deg, #ff6b6b 0%, #ffd93d 100%);
+    --gradient-forest: linear-gradient(135deg, #059669 0%, #34d399 100%);
+    --gradient-premium: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    
+    /* アニメーション */
+    --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-elegant: 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ========================================
+   タイポグラフィシステム
+======================================== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', 'Noto Sans JP', serif;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--gradient-biwa);
+    border-radius: 2px;
+}
+
+h3 {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+/* ========================================
+   共通コンポーネント
+======================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* プレミアムボタン */
+.btn-premium {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2.5rem;
+    background: var(--gradient-biwa);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    box-shadow: var(--shadow-medium);
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: var(--transition-smooth);
+}
+
+.btn-premium:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-strong);
+}
+
+.btn-premium:hover::before {
+    left: 100%;
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--biwa-blue-main);
+    border: 2px solid var(--biwa-blue-light);
+}
+
+.btn-secondary:hover {
+    background: var(--biwa-blue-soft);
+}
+
+/* フローティングカード */
+.floating-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.floating-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-biwa);
+}
+
+.floating-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-strong);
+}
+
+/* ========================================
+   セクション4: パッケージ作成フロー
+======================================== */
+.package-flow {
+    padding: 6rem 0;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+}
+
+.package-flow::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 40%;
+    height: 200%;
+    background: var(--gradient-biwa);
+    opacity: 0.03;
+    border-radius: 50%;
+    transform: rotate(-15deg);
+}
+
+.flow-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-bottom: 4rem;
+    position: relative;
+}
+
+.flow-container::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--biwa-blue-light), var(--premium-gold), var(--biwa-blue-light));
+    z-index: 0;
+}
+
+.flow-step {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    transition: var(--transition-bounce);
+}
+
+.flow-step:hover {
+    transform: translateY(-10px);
+}
+
+.step-circle {
+    width: 120px;
+    height: 120px;
+    background: var(--gradient-biwa);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    box-shadow: var(--shadow-medium);
+    position: relative;
+    overflow: hidden;
+}
+
+.step-circle::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    transform: rotate(45deg);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.step-number {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+}
+
+.step-content h3 {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.step-content p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* ========================================
+   セクション5: カテゴリ紹介カード
+======================================== */
+.category-cards {
+    padding: 6rem 0;
+    background: var(--white);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+}
+
+.category-card {
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-smooth);
+    position: relative;
+    group: hover;
+}
+
+.category-card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-floating);
+}
+
+.card-image {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+    background: var(--gradient-biwa);
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.category-card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.8) 0%, rgba(14, 165, 233, 0.6) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.category-card:hover .card-overlay {
+    opacity: 1;
+}
+
+.overlay-icon {
+    font-size: 3rem;
+    color: var(--white);
+}
+
+.card-content {
+    padding: 2rem;
+}
+
+.card-content h3 {
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    font-size: 1.4rem;
+}
+
+.card-content p {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--biwa-blue-main);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.card-link:hover {
+    color: var(--premium-gold);
+    transform: translateX(5px);
+}
+
+/* カテゴリー別カラーリング */
+.category-card.medical .card-image { background: var(--gradient-biwa); }
+.category-card.beauty .card-image { background: linear-gradient(135deg, #ec4899 0%, #f97316 100%); }
+.category-card.gourmet .card-image { background: linear-gradient(135deg, #ea580c 0%, #facc15 100%); }
+.category-card.tourism .card-image { background: var(--gradient-forest); }
+
+/* ========================================
+   セクション6: モデルコース特集
+======================================== */
+.model-courses {
+    padding: 6rem 0;
+    background: linear-gradient(135deg, var(--warm-gray) 0%, var(--cream) 100%);
+    position: relative;
+}
+
+.carousel-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    margin: 0 80px;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 2rem;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    padding: 1rem 0;
+}
+
+.course-card {
+    flex: 0 0 calc((100% - 4rem) / 3);
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-smooth);
+}
+
+.course-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-strong);
+}
+
+.course-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.course-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.course-card:hover .course-image img {
+    transform: scale(1.08);
+}
+
+.course-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--gradient-biwa);
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.course-content {
+    padding: 2rem;
+}
+
+.course-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.course-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.course-tags {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.tag {
+    background: var(--biwa-blue-soft);
+    color: var(--biwa-blue-main);
+    padding: 0.4rem 1rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 3rem;
+}
+
+.carousel-btn {
+    width: 60px;
+    height: 60px;
+    background: var(--white);
+    border: 2px solid var(--biwa-blue-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--biwa-blue-main);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.carousel-btn:hover {
+    background: var(--biwa-blue-main);
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+.carousel-dots {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--biwa-blue-light);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.dot.active {
+    background: var(--biwa-blue-main);
+    width: 32px;
+    border-radius: 6px;
+}
+
+.add-all-btn {
+    display: block;
+    margin: 3rem auto 0;
+    background: var(--gradient-premium);
+    color: var(--white);
+    border: none;
+    padding: 1.2rem 3rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-medium);
+    transition: var(--transition-smooth);
+}
+
+.add-all-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-strong);
+}
+
+/* ========================================
+   セクション7: 口コミスライダー
+======================================== */
+.reviews {
+    padding: 6rem 0;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+.reviews::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 30%;
+    height: 120%;
+    background: var(--gradient-biwa);
+    opacity: 0.02;
+    border-radius: 50%;
+    transform: rotate(15deg);
+}
+
+.review-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.rating-display {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--gradient-biwa);
+    color: var(--white);
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-medium);
+}
+
+.rating-stars {
+    font-size: 1.5rem;
+}
+
+.rating-number {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.reviews-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.review-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    border-left: 4px solid var(--premium-gold);
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.review-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 4rem;
+    color: var(--biwa-blue-light);
+    font-family: 'Playfair Display', serif;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
+
+.reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.reviewer-avatar {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient-biwa);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.reviewer-details h4 {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.reviewer-location {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.review-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* ========================================
+   セクション8: FAQ
+======================================== */
+.faq {
+    padding: 6rem 0;
+    background: var(--cream);
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: var(--white);
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-smooth);
+}
+
+.faq-item:hover {
+    box-shadow: var(--shadow-medium);
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 2rem;
+    text-align: left;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+.faq-question::after {
+    content: '+';
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    color: var(--biwa-blue-main);
+    transition: var(--transition-smooth);
+}
+
+.faq-item.active .faq-question::after {
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.faq-answer-content {
+    padding: 0 2rem 2rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 200px;
+}
+
+.faq-more {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.faq-more-link {
+    color: var(--biwa-blue-main);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: var(--transition-smooth);
+}
+
+.faq-more-link:hover {
+    color: var(--premium-gold);
+}
+
+/* ========================================
+   セクション9: フッター前CTA
+======================================== */
+.footer-cta {
+    position: relative;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--gradient-biwa);
+}
+
+.cta-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.cta-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+}
+
+.cta-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-biwa);
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.cta-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--white);
+    max-width: 600px;
+    padding: 2rem;
+}
+
+.cta-content h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+}
+
+.cta-content h2::after {
+    background: var(--white);
+}
+
+.cta-content p {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.cta-content .btn-premium {
+    background: var(--white);
+    color: var(--biwa-blue-main);
+    font-size: 1.2rem;
+    padding: 1.2rem 3rem;
+}
+
+.cta-content .btn-premium:hover {
+    background: var(--cream);
+    transform: translateY(-5px);
+}
+
+/* ========================================
+   セクション10: フッター
+======================================== */
+.footer {
+    background: var(--text-primary);
+    color: var(--white);
+    padding: 4rem 0 2rem;
+    position: relative;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-section h3 {
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+}
+
+.footer-section p,
+.footer-section a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.footer-section a:hover {
+    color: var(--premium-gold);
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-link {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: var(--transition-smooth);
+}
+
+.social-link:hover {
+    background: var(--premium-gold);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 2rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ========================================
+   レスポンシブ対応
+======================================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .flow-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .flow-container::after {
+        display: none;
+    }
+    
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .carousel-container {
+        margin: 0 20px;
+    }
+    
+    .course-card {
+        flex: 0 0 100%;
+    }
+    
+    .reviews-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    .cta-content h2 {
+        font-size: 2.5rem;
+    }
+}
+
+/* ========================================
+   アニメーション & エフェクト
+======================================== */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: var(--transition-elegant);
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.scale-in {
+    transform: scale(0.9);
+    opacity: 0;
+    transition: var(--transition-bounce);
+}
+
+.scale-in.visible {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* ローディングアニメーション */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.loading {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* パーティクルエフェクト（装飾用） */
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    background: var(--biwa-blue-light);
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(180deg);
+    }
+}

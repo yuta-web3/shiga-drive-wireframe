@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>滋賀ドライブ旅 - Premium Wireframe Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            min-height: 100vh;
+        }
+        
+        .preview-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+        
+        .device-selector {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .device-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #3b82f6;
+            background: white;
+            color: #3b82f6;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .device-btn.active {
+            background: #3b82f6;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        .device-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+        }
+        
+        .preview-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem;
+            min-height: calc(100vh - 100px);
+        }
+        
+        .device-frame {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .device-frame.desktop {
+            width: 100%;
+            max-width: 1440px;
+        }
+        
+        .device-frame.tablet {
+            width: 768px;
+            max-width: 95%;
+        }
+        
+        .device-frame.mobile {
+            width: 375px;
+            max-width: 95%;
+        }
+        
+        .device-frame::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #3b82f6, #f59e0b, #ec4899, #3b82f6);
+            border-radius: 22px;
+            z-index: -1;
+            animation: borderGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes borderGlow {
+            0% { opacity: 0.5; }
+            100% { opacity: 0.8; }
+        }
+        
+        iframe {
+            width: 100%;
+            height: 800px;
+            border: none;
+            display: block;
+            border-radius: 18px;
+        }
+        
+        .info-panel {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 350px;
+            z-index: 1000;
+        }
+        
+        .info-panel h3 {
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .status-badge {
+            background: linear-gradient(45deg, #10b981, #3b82f6);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.9rem;
+            color: #374151;
+        }
+        
+        .feature-list li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        .stats {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+        
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #3b82f6;
+            font-size: 1.2rem;
+        }
+        
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .preview-header {
+                padding: 1rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .device-selector {
+                justify-content: center;
+            }
+            
+            .info-panel {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                margin: 1rem;
+                max-width: none;
+            }
+            
+            .preview-container {
+                padding: 1rem;
+            }
+            
+            iframe {
+                height: 600px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+    
+    <header class="preview-header">
+        <div class="header-content">
+            <div class="logo">滋賀ドライブ旅 - Premium Design</div>
+            <div class="device-selector">
+                <span style="color: #6b7280; font-weight: 500;">プレビュー:</span>
+                <button class="device-btn active" data-device="desktop">Desktop</button>
+                <button class="device-btn" data-device="tablet">Tablet</button>
+                <button class="device-btn" data-device="mobile">Mobile</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="preview-container">
+        <div class="device-frame desktop" id="deviceFrame">
+            <div class="loading" id="loading">読み込み中...</div>
+            <iframe src="index-premium.html" id="previewIframe" onload="hideLoading()"></iframe>
+        </div>
+    </div>
+
+    <div class="info-panel">
+        <h3>
+            プレミアム版 
+            <span class="status-badge">完成</span>
+        </h3>
+        <ul class="feature-list">
+            <li>琵琶湖ブルーの洗練されたカラーパレット</li>
+            <li>実際の高品質画像を使用</li>
+            <li>プレミアムなマイクロインタラクション</li>
+            <li>医療・美容サービス向け高級感デザイン</li>
+            <li>完全レスポンシブ対応</li>
+            <li>アクセシビリティ準拠</li>
+        </ul>
+        
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">7</div>
+                <div class="stat-label">セクション</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">A+</div>
+                <div class="stat-label">デザイン品質</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        const deviceButtons = document.querySelectorAll('.device-btn');
+        const deviceFrame = document.getElementById('deviceFrame');
+        const previewIframe = document.getElementById('previewIframe');
+
+        deviceButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const device = this.dataset.device;
+                
+                // Update active button
+                deviceButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update frame size with animation
+                deviceFrame.style.transform = 'scale(0.95)';
+                
+                setTimeout(() => {
+                    deviceFrame.className = `device-frame ${device}`;
+                    deviceFrame.style.transform = 'scale(1)';
+                    
+                    // Reload iframe to apply new size
+                    const currentSrc = previewIframe.src;
+                    previewIframe.src = '';
+                    setTimeout(() => {
+                        previewIframe.src = currentSrc;
+                    }, 100);
+                }, 200);
+            });
+        });
+
+        // Add smooth scrolling to iframe content
+        previewIframe.addEventListener('load', function() {
+            try {
+                const iframeDoc = this.contentDocument || this.contentWindow.document;
+                const style = iframeDoc.createElement('style');
+                style.textContent = `
+                    html { scroll-behavior: smooth; }
+                    * { box-sizing: border-box; }
+                `;
+                iframeDoc.head.appendChild(style);
+            } catch (e) {
+                console.log('Cross-origin iframe restrictions apply');
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.altKey) {
+                switch(e.key) {
+                    case '1':
+                        e.preventDefault();
+                        document.querySelector('[data-device="desktop"]').click();
+                        break;
+                    case '2':
+                        e.preventDefault();
+                        document.querySelector('[data-device="tablet"]').click();
+                        break;
+                    case '3':
+                        e.preventDefault();
+                        document.querySelector('[data-device="mobile"]').click();
+                        break;
+                }
+            }
+        });
+
+        // Add performance monitoring
+        if (typeof performance !== 'undefined') {
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    const perfData = performance.getEntriesByType('navigation')[0];
+                    console.log(`🚀 Premium wireframe loaded in ${Math.round(perfData.loadEventEnd - perfData.fetchStart)}ms`);
+                }, 0);
+            });
+        }
+    </script>
+</body>
+</html>
